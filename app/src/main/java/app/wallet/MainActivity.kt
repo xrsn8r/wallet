@@ -52,6 +52,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -96,7 +98,7 @@ private fun Phase0App() {
             onPlayDirect = { url -> screen = Screen.Player(null, null, url) },
         )
         Screen.Shows -> {
-            BackHandler { screen = Screen.Login }
+            BackHandler { client?.close(); screen = Screen.Login }
             ShowsScreen(client!!) { screen = Screen.Episodes(it) }
         }
         is Screen.Episodes -> {
@@ -283,7 +285,8 @@ private fun PlayerScreen(client: SeanimeClient?, show: Show?, episode: Episode?,
         try {
             streamUrl = client.requestStreamUrl(show.id, episode) { msg -> main.post { status.add(msg) } }
         } catch (e: CancellationException) {
-            client.cancelStream()
+            // Left the screen while waiting: tell Seanime to stop (must run even though we're cancelled).
+            withContext(NonCancellable) { client.cancelStream() }
             throw e
         } catch (e: Exception) {
             failed = e.message ?: e.javaClass.simpleName
