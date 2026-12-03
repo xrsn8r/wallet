@@ -255,10 +255,16 @@ Continuity so the PC sees it. That's a Phase 2 decision.
 
 ---
 
-## 7. Things Phase 0 could not verify without your server
+## 7. Verified on a real phone (2 Dec 2026)
 
-- That your server version matches v3.10.5 (Seanime → Settings → shows the
-  version). If it's older, the client-identity headers may differ.
-- That Premiumize links play from your phone's network (they should — they are
-  plain HTTPS links).
-- How long auto-select takes for uncached releases.
+Tested against the owner's server (Seanime **3.10.5 Saisei**, Linux, Docker
+image `ethxn/seanime`) with the Phase 0 test build:
+
+- Password login, live websocket and client identity: work.
+- AniList collection and episode list: work.
+- `debrid/stream/start` with `autoSelect` + `externalPlayerLink`: the
+  Premiumize URL arrives over the websocket and plays in embedded mpv from the
+  phone's own network, subtitles included.
+
+Pin the server to the tested version: in `/opt/stack/docker-compose.yml`
+change `ethxn/seanime:latest` to `ethxn/seanime:3.10.5`.

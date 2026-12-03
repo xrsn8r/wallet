@@ -95,7 +95,7 @@ Main flow:
 
 Build in five phases, each ending in an APK you install and test on your phone. Phase 0 decides whether the plan works as written.
 
-1. **Phase 0 — API check.** Claude Code reads the Seanime source, finds the endpoints the web UI uses, and confirms the app can log in with your password, list your AniList shows, and get a Premiumize stream URL for an episode. Output: a short API notes file and a test screen that plays one episode.
+1. **Phase 0 — API check. ✅ Done 2 Dec 2026, playback confirmed on the phone.** Claude Code reads the Seanime source, finds the endpoints the web UI uses, and confirms the app can log in with your password, list your AniList shows, and get a Premiumize stream URL for an episode. Output: a short API notes file and a test screen that plays one episode.
 2. **Phase 1 — Player.** Embedded mpv with controls, gestures, track pickers and subtitle styling. Output: any episode plays inside the app with your font.
 3. **Phase 2 — Resume + progress.** Position saving, the resume prompt, the watched mark and AniList sync.
 4. **Phase 3 — Home + details.** Banner carousel, rows, details page, episode list.
@@ -117,6 +117,6 @@ The biggest risk is that Seanime's API is built for its own web UI, not outside 
 
 Open questions:
 
-- [ ] Does Seanime store watch positions on the server that the app can reuse for cross-device resume?
-- [ ] How does Seanime's API take the server password (header, cookie or token)?
+- [x] Does Seanime store watch positions on the server that the app can reuse for cross-device resume? *Yes, partly: one position per show ("watch history"). See API_NOTES.md §6.*
+- [x] How does Seanime's API take the server password (header, cookie or token)? *Header `X-Seanime-Token` = SHA-256 of the password. See API_NOTES.md §1.*
 - [ ] Which release preferences should auto-pick use (resolution, groups, sub vs dub)?
